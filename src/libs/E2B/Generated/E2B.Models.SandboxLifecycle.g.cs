@@ -16,12 +16,14 @@ namespace E2B
         public required bool AutoResume { get; set; }
 
         /// <summary>
-        /// Action taken when the sandbox times out.
+        /// Action taken when the sandbox times out.<br/>
+        /// Default Value: kill
         /// </summary>
+        /// <default>global::E2B.SandboxOnTimeout.Kill</default>
         [global::System.Text.Json.Serialization.JsonPropertyName("onTimeout")]
         [global::System.Text.Json.Serialization.JsonConverter(typeof(global::E2B.JsonConverters.SandboxOnTimeoutJsonConverter))]
         [global::System.Text.Json.Serialization.JsonRequired]
-        public required global::E2B.SandboxOnTimeout OnTimeout { get; set; }
+        public required global::E2B.SandboxOnTimeout OnTimeout { get; set; } = global::E2B.SandboxOnTimeout.Kill;
 
         /// <summary>
         /// Additional properties that are not explicitly defined in the schema
@@ -36,7 +38,8 @@ namespace E2B
         /// Whether the sandbox can auto-resume.
         /// </param>
         /// <param name="onTimeout">
-        /// Action taken when the sandbox times out.
+        /// Action taken when the sandbox times out.<br/>
+        /// Default Value: kill
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

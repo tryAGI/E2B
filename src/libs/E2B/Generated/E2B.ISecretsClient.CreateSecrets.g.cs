@@ -6,7 +6,7 @@ namespace E2B
     {
         /// <summary>
         /// Create a secret<br/>
-        /// Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result.
+        /// Create a secret by storing a runtime marker as its first version. The response carries the secret's metadata and its placeholder, never the value. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result unchanged.
         /// </summary>
         /// <param name="idempotencyKey">
         /// Optional idempotency key. When omitted, the SDK generates one for this request.
@@ -23,7 +23,7 @@ namespace E2B
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a secret<br/>
-        /// Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result.
+        /// Create a secret by storing a runtime marker as its first version. The response carries the secret's metadata and its placeholder, never the value. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result unchanged.
         /// </summary>
         /// <param name="idempotencyKey">
         /// Optional idempotency key. When omitted, the SDK generates one for this request.
@@ -40,7 +40,7 @@ namespace E2B
             global::System.Threading.CancellationToken cancellationToken = default);
         /// <summary>
         /// Create a secret<br/>
-        /// Create a secret by storing a runtime marker as its first version. The response carries metadata only. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result.
+        /// Create a secret by storing a runtime marker as its first version. The response carries the secret's metadata and its placeholder, never the value. The value is not part of the Idempotency-Key comparison: reusing a key with a different value replays the first result unchanged.
         /// </summary>
         /// <param name="idempotencyKey">
         /// Optional idempotency key. When omitted, the SDK generates one for this request.
@@ -54,6 +54,9 @@ namespace E2B
         /// <param name="metadata">
         /// Customer metadata of the secret. Always present, empty when unset. At most 32 entries; keys are limited to 128 bytes, values to 1024 bytes, and a secret's metadata to 8192 bytes in total.
         /// </param>
+        /// <param name="randomizedPlaceholder">
+        /// Give the secret a randomized placeholder instead of its name reference. The secret keeps it until it is deleted, and updates cannot change it. Omitted or false keeps the name reference.
+        /// </param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::System.InvalidOperationException"></exception>
@@ -62,6 +65,7 @@ namespace E2B
             string value,
             string? idempotencyKey = default,
             global::System.Collections.Generic.Dictionary<string, string>? metadata = default,
+            bool? randomizedPlaceholder = default,
             global::E2B.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default);
     }

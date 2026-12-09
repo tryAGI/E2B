@@ -90,11 +90,23 @@ namespace E2B
         public required int CpuCount { get; set; }
 
         /// <summary>
+        /// Maximum CPU count for a sandbox of a resizable template; absent for fixed-size templates.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxCpuCount")]
+        public int? MaxCpuCount { get; set; }
+
+        /// <summary>
         /// Memory for the sandbox in MiB
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("memoryMB")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required int MemoryMB { get; set; }
+
+        /// <summary>
+        /// Memory the sandbox can grow to, in MiB; absent for templates whose memory cannot grow.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxMemoryMB")]
+        public int? MaxMemoryMB { get; set; }
 
         /// <summary>
         /// Disk size for the sandbox in MiB
@@ -208,6 +220,12 @@ namespace E2B
         /// <param name="domain">
         /// Base domain where the sandbox traffic is accessible
         /// </param>
+        /// <param name="maxCpuCount">
+        /// Maximum CPU count for a sandbox of a resizable template; absent for fixed-size templates.
+        /// </param>
+        /// <param name="maxMemoryMB">
+        /// Memory the sandbox can grow to, in MiB; absent for templates whose memory cannot grow.
+        /// </param>
         /// <param name="metadata"></param>
         /// <param name="network"></param>
         /// <param name="lifecycle">
@@ -242,6 +260,8 @@ namespace E2B
             string? envdAccessToken,
             bool? allowInternetAccess,
             string? domain,
+            int? maxCpuCount,
+            int? maxMemoryMB,
             object? metadata,
             global::E2B.SandboxNetworkConfig? network,
             global::E2B.SandboxLifecycle? lifecycle,
@@ -262,7 +282,9 @@ namespace E2B
             this.AllowInternetAccess = allowInternetAccess;
             this.Domain = domain;
             this.CpuCount = cpuCount;
+            this.MaxCpuCount = maxCpuCount;
             this.MemoryMB = memoryMB;
+            this.MaxMemoryMB = maxMemoryMB;
             this.DiskSizeMB = diskSizeMB;
             this.Metadata = metadata;
             this.State = state;

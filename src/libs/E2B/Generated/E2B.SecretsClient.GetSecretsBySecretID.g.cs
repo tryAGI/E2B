@@ -27,11 +27,13 @@ namespace E2B
             };
         partial void PrepareGetSecretsBySecretIDArguments(
             global::System.Net.Http.HttpClient httpClient,
-            ref string secretID);
+            ref string secretID,
+            ref bool? includePlaceholder);
         partial void PrepareGetSecretsBySecretIDRequest(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpRequestMessage httpRequestMessage,
-            string secretID);
+            string secretID,
+            bool? includePlaceholder);
         partial void ProcessGetSecretsBySecretIDResponse(
             global::System.Net.Http.HttpClient httpClient,
             global::System.Net.Http.HttpResponseMessage httpResponseMessage);
@@ -43,21 +45,24 @@ namespace E2B
 
         /// <summary>
         /// Get a secret<br/>
-        /// Get one secret's metadata, selected by identifier or name.
+        /// Get one secret by ID or name. A caller with write access also receives the placeholder unless includePlaceholder is false. A read-only caller receives metadata only.
         /// </summary>
         /// <param name="secretID">
         /// Identifier of the secret (sec_ prefixed), or its canonical lower-case name
         /// </param>
+        /// <param name="includePlaceholder"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::E2B.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::E2B.Secret> GetSecretsBySecretIDAsync(
             string secretID,
+            bool? includePlaceholder = default,
             global::E2B.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
             var __response = await GetSecretsBySecretIDAsResponseAsync(
                 secretID: secretID,
+                includePlaceholder: includePlaceholder,
                 requestOptions: requestOptions,
                 cancellationToken: cancellationToken
             ).ConfigureAwait(false);
@@ -66,16 +71,18 @@ namespace E2B
         }
         /// <summary>
         /// Get a secret<br/>
-        /// Get one secret's metadata, selected by identifier or name.
+        /// Get one secret by ID or name. A caller with write access also receives the placeholder unless includePlaceholder is false. A read-only caller receives metadata only.
         /// </summary>
         /// <param name="secretID">
         /// Identifier of the secret (sec_ prefixed), or its canonical lower-case name
         /// </param>
+        /// <param name="includePlaceholder"></param>
         /// <param name="requestOptions">Per-request overrides such as headers, query parameters, timeout, retries, and response buffering.</param>
         /// <param name="cancellationToken">The token to cancel the operation with</param>
         /// <exception cref="global::E2B.ApiException"></exception>
         public async global::System.Threading.Tasks.Task<global::E2B.AutoSDKHttpResponse<global::E2B.Secret>> GetSecretsBySecretIDAsResponseAsync(
             string secretID,
+            bool? includePlaceholder = default,
             global::E2B.AutoSDKRequestOptions? requestOptions = default,
             global::System.Threading.CancellationToken cancellationToken = default)
         {
@@ -83,7 +90,8 @@ namespace E2B
                 client: HttpClient);
             PrepareGetSecretsBySecretIDArguments(
                 httpClient: HttpClient,
-                secretID: ref secretID);
+                secretID: ref secretID,
+                includePlaceholder: ref includePlaceholder);
 
 
             var __authorizations = global::E2B.EndPointSecurityResolver.ResolveAuthorizations(
@@ -111,6 +119,9 @@ namespace E2B
                             var __pathBuilder = new global::E2B.PathBuilder(
                                 path: $"/secrets/{secretID}",
                                 baseUri: HttpClient.BaseAddress);
+                            __pathBuilder
+                                .AddOptionalParameter("includePlaceholder", includePlaceholder?.ToString().ToLowerInvariant())
+                                ;
                             var __path = __pathBuilder.ToString();
                 __path = global::E2B.AutoSDKRequestOptionsSupport.AppendQueryParameters(
                     path: __path,
@@ -151,7 +162,8 @@ namespace E2B
                 PrepareGetSecretsBySecretIDRequest(
                     httpClient: HttpClient,
                     httpRequestMessage: __httpRequest,
-                    secretID: secretID);
+                    secretID: secretID,
+                    includePlaceholder: includePlaceholder);
 
                 return __httpRequest;
             }

@@ -45,7 +45,7 @@ namespace E2B
 
         /// <summary>
         /// List project secrets<br/>
-        /// List the project's secrets. No response carries a secret value.
+        /// List the project's secrets. Callers with write access receive each available placeholder. An entry with a missing or unrecognized placeholder contains only metadata. Read-only callers receive metadata only. Secret values are never returned.
         /// </summary>
         /// <param name="nextToken"></param>
         /// <param name="limit">
@@ -71,7 +71,7 @@ namespace E2B
         }
         /// <summary>
         /// List project secrets<br/>
-        /// List the project's secrets. No response carries a secret value.
+        /// List the project's secrets. Callers with write access receive each available placeholder. An entry with a missing or unrecognized placeholder contains only metadata. Read-only callers receive metadata only. Secret values are never returned.
         /// </summary>
         /// <param name="nextToken"></param>
         /// <param name="limit">

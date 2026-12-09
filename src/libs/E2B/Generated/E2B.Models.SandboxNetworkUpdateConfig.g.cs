@@ -27,7 +27,7 @@ namespace E2B
         public global::System.Collections.Generic.IList<string>? DnsServers { get; set; }
 
         /// <summary>
-        /// SOCKS5 proxy for sandbox egress. Outbound TCP is tunneled through the proxy after allow/deny filtering; the sandbox is unaware. Domain-matched flows use remote DNS (ATYP=domain).
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("egressProxy")]
         public global::E2B.SandboxEgressProxyConfig? EgressProxy { get; set; }
@@ -62,9 +62,7 @@ namespace E2B
         /// <param name="dnsServers">
         /// DNS servers the sandbox can reach when allowOut contains a domain. Each entry must be an IPv4 address, and all traffic to it is allowed. Omit it to reset to the default nameserver 8.8.8.8, or pass an empty list to allow none. This does not change the sandbox's /etc/resolv.conf.
         /// </param>
-        /// <param name="egressProxy">
-        /// SOCKS5 proxy for sandbox egress. Outbound TCP is tunneled through the proxy after allow/deny filtering; the sandbox is unaware. Domain-matched flows use remote DNS (ATYP=domain).
-        /// </param>
+        /// <param name="egressProxy"></param>
         /// <param name="rules">
         /// Per-domain transform rules applied to matching outbound HTTPS requests. Replaces all existing rules when provided. Keys may be exact DNS names or a single leading wildcard (for example, "*.example.com"), and are normalized to lowercase on write. Wildcards match subdomains at any depth but not the apex domain; a bare "*" is invalid. Exact rules take precedence, followed by the longest matching wildcard suffix, and matching rule sets are not merged. Broad wildcards such as "*.com" are allowed and may expose transformed credentials to every matching destination the sandbox contacts. Rules do not grant network access; configure allowOut separately to permit the destination.
         /// </param>

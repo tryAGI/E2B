@@ -853,18 +853,14 @@ namespace E2B
         /// <param name="autoResume">
         /// Auto-resume configuration for paused sandboxes.
         /// </param>
-        /// <param name="pausedRetentionSeconds">
-        /// Seconds a paused sandbox may stay unused before it is deleted, from 1 hour to 100 years. The clock restarts every time a run of the sandbox ends, by pause or by kill. Null means the sandbox is never deleted automatically.
-        /// </param>
+        /// <param name="pausedRetentionSeconds"></param>
         /// <param name="allowInternetAccess">
         /// Allow sandbox to access the internet. When set to false, it behaves the same as specifying denyOut to 0.0.0.0/0 in the network config.
         /// </param>
         /// <param name="network"></param>
         /// <param name="metadata"></param>
         /// <param name="envVars"></param>
-        /// <param name="mcp">
-        /// MCP configuration for the sandbox
-        /// </param>
+        /// <param name="mcp"></param>
         /// <param name="iam">
         /// Sandbox workload identity configuration. A non-empty, valid tokens map enables workload identity for the sandbox.
         /// </param>

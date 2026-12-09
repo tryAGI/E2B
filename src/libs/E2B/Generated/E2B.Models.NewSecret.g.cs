@@ -29,6 +29,12 @@ namespace E2B
         public global::System.Collections.Generic.Dictionary<string, string>? Metadata { get; set; }
 
         /// <summary>
+        /// Give the secret a randomized placeholder instead of its name reference. The secret keeps it until it is deleted, and updates cannot change it. Omitted or false keeps the name reference.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("randomizedPlaceholder")]
+        public bool? RandomizedPlaceholder { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -46,17 +52,22 @@ namespace E2B
         /// <param name="metadata">
         /// Customer metadata of the secret. Always present, empty when unset. At most 32 entries; keys are limited to 128 bytes, values to 1024 bytes, and a secret's metadata to 8192 bytes in total.
         /// </param>
+        /// <param name="randomizedPlaceholder">
+        /// Give the secret a randomized placeholder instead of its name reference. The secret keeps it until it is deleted, and updates cannot change it. Omitted or false keeps the name reference.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public NewSecret(
             string name,
             string value,
-            global::System.Collections.Generic.Dictionary<string, string>? metadata)
+            global::System.Collections.Generic.Dictionary<string, string>? metadata,
+            bool? randomizedPlaceholder)
         {
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
             this.Value = value;
             this.Metadata = metadata;
+            this.RandomizedPlaceholder = randomizedPlaceholder;
         }
 
         /// <summary>
