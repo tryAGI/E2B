@@ -69,7 +69,7 @@ namespace E2B
         public int? CpuCount { get; set; }
 
         /// <summary>
-        /// Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.
+        /// Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. A resume or connect that asked for less memory than the sandbox paused with reports the size the sandbox kept, which can be more than asked. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("memoryMB")]
         public int? MemoryMB { get; set; }
@@ -111,7 +111,7 @@ namespace E2B
         /// Online vCPUs the sandbox runs with. A connect reports the count of the sandbox it returns, which differs from a requested cpuCount when the request was ignored. Absent from older API versions.
         /// </param>
         /// <param name="memoryMB">
-        /// Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.
+        /// Memory the sandbox runs with in MiB. A connect reports the size of the sandbox it returns, which differs from a requested memoryMB when the request was ignored. A resume or connect that asked for less memory than the sandbox paused with reports the size the sandbox kept, which can be more than asked. While the API does not know a sandbox's size (it was started by an older API version, for example), this reports its boot RAM. Absent from older API versions.
         /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]

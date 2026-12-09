@@ -24,7 +24,7 @@ namespace E2B
         public int? CpuCount { get; set; }
 
         /// <summary>
-        /// Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB.
+        /// Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A size below the one the sandbox paused with, down to the template's memoryMB, is accepted only where resuming with less memory is enabled, and is refused with 400 elsewhere. It is best effort: the sandbox may keep more memory than asked for, never less, and the response's memoryMB reports the size it kept.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("memoryMB")]
         public int? MemoryMB { get; set; }
@@ -59,7 +59,7 @@ namespace E2B
         /// Online vCPU target for the resumed sandbox. Defaults to the snapshot's cpuCount; at most the template's maxCpuCount (fixed-size templates accept only their cpuCount).
         /// </param>
         /// <param name="memoryMB">
-        /// Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at least that, and at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB.
+        /// Memory for the resumed sandbox in MiB. Defaults to the memory the sandbox had when it was paused; at most the template's maxMemoryMB, in steps of 128 MiB above its memoryMB. A size below the one the sandbox paused with, down to the template's memoryMB, is accepted only where resuming with less memory is enabled, and is refused with 400 elsewhere. It is best effort: the sandbox may keep more memory than asked for, never less, and the response's memoryMB reports the size it kept.
         /// </param>
         /// <param name="memory">
         /// Defaults to true. When false, resume from disk state only: the sandbox cold-boots fresh and any memory in the snapshot is ignored, never modified or deleted. Disk state has crash-recovery semantics — writes not flushed before the pause may be lost. A no-op for snapshots that contain no memory. Rejected with an error in environments where this capability is not enabled, never silently downgraded to a memory restore. A snapshot taken while the sandbox guest agent was not responding (envdUnresponsiveAtPause) can only be resumed this way, and needs no enablement.

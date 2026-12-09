@@ -4,7 +4,7 @@
 namespace E2B
 {
     /// <summary>
-    /// Metadata of a secret. It never carries the secret value.
+    /// Secret metadata. Creates, reads and lists also return the placeholder to callers with write access. The secret value is never returned.
     /// </summary>
     public sealed partial class Secret
     {
@@ -51,6 +51,18 @@ namespace E2B
         public required global::System.DateTime UpdatedAt { get; set; }
 
         /// <summary>
+        /// Whether the secret uses a randomized placeholder. Omitted when the mode is unavailable.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("randomizedPlaceholder")]
+        public bool? RandomizedPlaceholder { get; set; }
+
+        /// <summary>
+        /// String that stands for the secret in sandbox environment variables and in network rule headers. A secret created without randomizedPlaceholder returns its name reference, ${e2b.secrets.&lt;name&gt;}. A secret created with it returns its randomized placeholder, ${e2b.secrets.v2.&lt;random&gt;}, and resolves only through it, never through its name. Treat a randomized placeholder like a credential. Returned on create, list and single-secret reads for callers with write access. A single-secret read omits it when includePlaceholder is false or the backend does not report it. Updates return metadata only.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("placeholder")]
+        public string? Placeholder { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -77,6 +89,12 @@ namespace E2B
         /// <param name="updatedAt">
         /// Time when the secret was last updated
         /// </param>
+        /// <param name="randomizedPlaceholder">
+        /// Whether the secret uses a randomized placeholder. Omitted when the mode is unavailable.
+        /// </param>
+        /// <param name="placeholder">
+        /// String that stands for the secret in sandbox environment variables and in network rule headers. A secret created without randomizedPlaceholder returns its name reference, ${e2b.secrets.&lt;name&gt;}. A secret created with it returns its randomized placeholder, ${e2b.secrets.v2.&lt;random&gt;}, and resolves only through it, never through its name. Treat a randomized placeholder like a credential. Returned on create, list and single-secret reads for callers with write access. A single-secret read omits it when includePlaceholder is false or the backend does not report it. Updates return metadata only.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
@@ -86,7 +104,9 @@ namespace E2B
             long currentVersion,
             global::System.Collections.Generic.Dictionary<string, string> metadata,
             global::System.DateTime createdAt,
-            global::System.DateTime updatedAt)
+            global::System.DateTime updatedAt,
+            bool? randomizedPlaceholder,
+            string? placeholder)
         {
             this.SecretID = secretID ?? throw new global::System.ArgumentNullException(nameof(secretID));
             this.Name = name ?? throw new global::System.ArgumentNullException(nameof(name));
@@ -94,6 +114,8 @@ namespace E2B
             this.Metadata = metadata ?? throw new global::System.ArgumentNullException(nameof(metadata));
             this.CreatedAt = createdAt;
             this.UpdatedAt = updatedAt;
+            this.RandomizedPlaceholder = randomizedPlaceholder;
+            this.Placeholder = placeholder;
         }
 
         /// <summary>

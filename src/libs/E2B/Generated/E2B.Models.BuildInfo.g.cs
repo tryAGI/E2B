@@ -42,6 +42,32 @@ namespace E2B
         public string? StatusMessage { get; set; }
 
         /// <summary>
+        /// CPU cores configured for the build.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("cpuCount")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required long CpuCount { get; set; }
+
+        /// <summary>
+        /// Maximum CPU count for resizable templates; absent for fixed-size builds.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxCpuCount")]
+        public long? MaxCpuCount { get; set; }
+
+        /// <summary>
+        /// Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("memoryMB")]
+        [global::System.Text.Json.Serialization.JsonRequired]
+        public required long MemoryMB { get; set; }
+
+        /// <summary>
+        /// Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxMemoryMB")]
+        public long? MaxMemoryMB { get; set; }
+
+        /// <summary>
         /// Additional properties that are not explicitly defined in the schema
         /// </summary>
         [global::System.Text.Json.Serialization.JsonExtensionData]
@@ -56,6 +82,12 @@ namespace E2B
         /// <param name="status">
         /// Build status as the builds list reports it.
         /// </param>
+        /// <param name="cpuCount">
+        /// CPU cores configured for the build.
+        /// </param>
+        /// <param name="memoryMB">
+        /// Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at.
+        /// </param>
         /// <param name="names">
         /// Template names related to this build, if available.
         /// </param>
@@ -65,21 +97,35 @@ namespace E2B
         /// <param name="statusMessage">
         /// Failure message when status is `failed`, otherwise `null`.
         /// </param>
+        /// <param name="maxCpuCount">
+        /// Maximum CPU count for resizable templates; absent for fixed-size builds.
+        /// </param>
+        /// <param name="maxMemoryMB">
+        /// Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow.
+        /// </param>
 #if NET7_0_OR_GREATER
         [global::System.Diagnostics.CodeAnalysis.SetsRequiredMembers]
 #endif
         public BuildInfo(
             global::System.DateTime createdAt,
             global::E2B.BuildStatus status,
+            long cpuCount,
+            long memoryMB,
             global::System.Collections.Generic.IList<string>? names,
             global::System.DateTime? finishedAt,
-            string? statusMessage)
+            string? statusMessage,
+            long? maxCpuCount,
+            long? maxMemoryMB)
         {
             this.Names = names;
             this.CreatedAt = createdAt;
             this.FinishedAt = finishedAt;
             this.Status = status;
             this.StatusMessage = statusMessage;
+            this.CpuCount = cpuCount;
+            this.MaxCpuCount = maxCpuCount;
+            this.MemoryMB = memoryMB;
+            this.MaxMemoryMB = maxMemoryMB;
         }
 
         /// <summary>

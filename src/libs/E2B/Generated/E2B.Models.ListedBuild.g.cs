@@ -64,11 +64,23 @@ namespace E2B
         public required long CpuCount { get; set; }
 
         /// <summary>
-        /// Memory in MiB configured for the build.
+        /// Maximum CPU count for resizable templates; absent for fixed-size builds.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxCpuCount")]
+        public long? MaxCpuCount { get; set; }
+
+        /// <summary>
+        /// Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at.
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("memoryMB")]
         [global::System.Text.Json.Serialization.JsonRequired]
         public required long MemoryMB { get; set; }
+
+        /// <summary>
+        /// Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow.
+        /// </summary>
+        [global::System.Text.Json.Serialization.JsonPropertyName("maxMemoryMB")]
+        public long? MaxMemoryMB { get; set; }
 
         /// <summary>
         /// Disk size in MiB configured for the build, if recorded.
@@ -110,13 +122,19 @@ namespace E2B
         /// CPU cores configured for the build.
         /// </param>
         /// <param name="memoryMB">
-        /// Memory in MiB configured for the build.
+        /// Memory in MiB a sandbox created from this build starts with: the build's memory, or for a snapshot of a grown sandbox the size it was taken at.
         /// </param>
         /// <param name="statusMessage">
         /// Failure message when status is `failed`, otherwise `null`.
         /// </param>
         /// <param name="finishedAt">
         /// Build completion timestamp in RFC3339 format, if finished.
+        /// </param>
+        /// <param name="maxCpuCount">
+        /// Maximum CPU count for resizable templates; absent for fixed-size builds.
+        /// </param>
+        /// <param name="maxMemoryMB">
+        /// Memory sandboxes of this build can grow to, in MiB; absent for builds whose memory cannot grow.
         /// </param>
         /// <param name="diskSizeMB">
         /// Disk size in MiB configured for the build, if recorded.
@@ -137,6 +155,8 @@ namespace E2B
             long memoryMB,
             string? statusMessage,
             global::System.DateTime? finishedAt,
+            long? maxCpuCount,
+            long? maxMemoryMB,
             long? diskSizeMB,
             string? envdVersion)
         {
@@ -148,7 +168,9 @@ namespace E2B
             this.CreatedAt = createdAt;
             this.FinishedAt = finishedAt;
             this.CpuCount = cpuCount;
+            this.MaxCpuCount = maxCpuCount;
             this.MemoryMB = memoryMB;
+            this.MaxMemoryMB = maxMemoryMB;
             this.DiskSizeMB = diskSizeMB;
             this.EnvdVersion = envdVersion;
         }

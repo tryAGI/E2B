@@ -88,7 +88,7 @@ namespace E2B
         public object? EnvVars { get; set; }
 
         /// <summary>
-        /// MCP configuration for the sandbox
+        ///
         /// </summary>
         [global::System.Text.Json.Serialization.JsonPropertyName("mcp")]
         public global::E2B.Mcp? Mcp { get; set; }
@@ -144,9 +144,7 @@ namespace E2B
         /// <param name="network"></param>
         /// <param name="metadata"></param>
         /// <param name="envVars"></param>
-        /// <param name="mcp">
-        /// MCP configuration for the sandbox
-        /// </param>
+        /// <param name="mcp"></param>
         /// <param name="iam">
         /// Sandbox workload identity configuration. A non-empty, valid tokens map enables workload identity for the sandbox.
         /// </param>

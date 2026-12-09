@@ -4,7 +4,8 @@
 namespace E2B
 {
     /// <summary>
-    /// Action taken when the sandbox times out.
+    /// Action taken when the sandbox times out.<br/>
+    /// Default Value: kill
     /// </summary>
     public enum SandboxOnTimeout
     {
